@@ -3,13 +3,16 @@ package main
 import (
 	"fmt"
 	"net/http"
+	// for using templates from html files
+	"html/template"
 )
 // Create a struct
 type User struct {
-	name  string
-	age uint16
-	money int16
-	avg_grades, happiness float64
+	Name  string
+	Age uint16
+	Money int16
+	Avg_Grades, Happiness float64
+	Hobbies []string
 }
 
 
@@ -17,12 +20,12 @@ type User struct {
 // method for showing all info
 func (u User) getAllInfo() string {
 	return fmt.Sprintf("User name is: %s. He is %d and he" +
-	 " has money equal: %d", u.name, u.age, u.money)
+	 " has money equal: %d", u.Name, u.Age, u.Money)
 }
 // method for changing name
 // star for pointer receiver, because we want to change the value of the struct field
 func (u *User) setName(newName string) {
-	u.name = newName
+	u.Name = newName
 }
 
 func home_page(w http.ResponseWriter, r *http.Request) {
@@ -32,9 +35,13 @@ func home_page(w http.ResponseWriter, r *http.Request) {
 		-50,
 		4.1,
 		0.8,
+		[]string{"football", "programming", "cooking"},
 	}
-	bob.setName("Alex")
-	fmt.Fprintf(w, bob.getAllInfo())
+	// bob.setName("Alex")
+	// fmt.Fprintf(w, bob.getAllInfo())
+// for using templates from html files
+	tmpl, _ := template.ParseFiles("templates/home_page.html")
+	tmpl.Execute(w, bob)
 
 }
 
